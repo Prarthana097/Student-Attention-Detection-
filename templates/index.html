@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Monitor System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-eye"></i> FocusGuard <span>AI Monitor</span></h1>
+            <div class="header-actions">
+                <a href="/download-log" class="btn-download"><i class="fa-solid fa-download"></i> Download CSV</a>
+                <div class="status-badge" id="statusBadge">
+                    <span class="pulse"></span>
+                    <span id="statusText">Active</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="video-section card glass">
+                <div class="video-wrapper">
+                    <img src="{{ url_for('video_feed') }}" alt="Live Video Feed" id="videoFeed">
+                    <div class="overlay" id="videoOverlay">
+                        <i class="fa-solid fa-video-slash"></i>
+                        <p>Camera Disconnected or Face Not Found</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <div class="stat-card glass metric-blink">
+                    <div class="icon-wrap"><i class="fa-regular fa-eye"></i></div>
+                    <div class="stat-info">
+                        <h3>Blink Count</h3>
+                        <p class="value" id="blinkCount">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass metric-yawn">
+                    <div class="icon-wrap"><i class="fa-solid fa-face-tired"></i></div>
+                    <div class="stat-info">
+                        <h3>Yawn Count</h3>
+                        <p class="value" id="yawnCount">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass metric-lost-focus">
+                    <div class="icon-wrap"><i class="fa-solid fa-person-walking-arrow-right"></i></div>
+                    <div class="stat-info">
+                        <h3>Lost Focus Count</h3>
+                        <p class="value" id="lostFocusCount">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass metric-duration">
+                    <div class="icon-wrap"><i class="fa-regular fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Lost Focus Duration</h3>
+                        <p class="value"><span id="lostFocusDuration">0.0</span> <span class="unit">sec</span></p>
+                    </div>
+                </div>
+
+                <div class="stat-card glass metric-absent">
+                    <div class="icon-wrap"><i class="fa-solid fa-user-slash"></i></div>
+                    <div class="stat-info">
+                        <h3>Face Not Present</h3>
+                        <p class="value"><span id="faceNotPresentDuration">0.0</span> <span class="unit">sec</span></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
